@@ -95,7 +95,7 @@ main{position:relative;z-index:1}section{position:relative}
   <div class="txt side"><h2 data-t="nGames">Games</h2>
   <p data-t="games">In our team I am the only artist: characters, cards, rooms and interfaces are my part.</p>
   <ul class="list">
-    <li><a href="https://okaniyev.itch.io/soccer-packs" target="_blank" rel="noopener">SOCCER PACKS</a><span data-t="soccer">in the works, there is a demo</span></li>
+    <li><b>SOCCER PACKS</b></li>
     <li><a href="https://okaniyev.itch.io/ghost-mirror" target="_blank" rel="noopener">Ghost Mirror</a><span data-t="ghost">5th place, OU Game Jam</span></li>
     <li><a href="https://okaniyev.itch.io/gambleordie" target="_blank" rel="noopener">GambleOrDie</a><span data-t="gamble">6th place, Game Jam Plus</span></li>
     <li><a href="https://okaniyev.itch.io/pm" target="_blank" rel="noopener">pm</a><span data-t="pm">10th place, GamePons Jam</span></li>
@@ -127,8 +127,9 @@ main{position:relative;z-index:1}section{position:relative}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;width:100%}.head p{max-width:32em;text-wrap:balance}
 .lite .four{gap:26px 36px}
 .end .txt{gap:20px}
-.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 36px;width:100%}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(210px,21%)),1fr));gap:0 36px;width:100%}
 .links li{border-top:2px solid var(--ink);padding:8px 0 10px;display:grid}
+.links .mail{grid-column:1/-1}.links .mail a{justify-self:start;font-size:clamp(25px,3.2vw,48px)}
 .links span{font-size:15px}.links a{font:700 clamp(24px,2.3vw,36px)/1.25 Tektur,Geologica,sans-serif;text-underline-offset:5px;text-decoration-thickness:2px;overflow-wrap:anywhere;padding:3px 0}.links a:hover{color:var(--red)}
 
 .deep .end{display:flex;flex-direction:column}
@@ -145,8 +146,9 @@ main{position:relative;z-index:1}section{position:relative}
 </section>
 
 <section id="contacts" class="end wide">
-  <div class="txt"><div class="head"><h2 data-t="nMail">Contacts</h2><p data-t="mail">Write to me on LinkedIn if you need a website, a Telegram bot or game art.</p></div>
+  <div class="txt"><div class="head"><h2 data-t="nMail">Contacts</h2><p data-t="mail">Write to me if you need a website, a Telegram bot or game art.</p></div>
   <ul class="links">
+      <li class="mail"><span data-t="email">Email</span><a id="mail"></a></li>
       <li><span>GitHub</span><a href="https://github.com/RAMusaki" target="_blank" rel="noopener">RAMusaki</a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/amin-r%C9%99himov-09b4623b2/" target="_blank" rel="noopener">Amin Rəhimov</a></li>
       <li><span data-t="ytt">YouTube and TikTok</span><a href="https://www.youtube.com/@musaki994" target="_blank" rel="noopener">@musaki994</a></li>

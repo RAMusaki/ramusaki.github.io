@@ -8,25 +8,27 @@ let scene = null;
 // where the text stands above the scene, tell the camera how much of the window the text takes
 const room = () => parts.map((p, i) => { const f = (p.querySelector('.txt').getBoundingClientRect().bottom - p.getBoundingClientRect().top) / innerHeight; return i === 0 || i > 3 || innerWidth < 820 ? clamp(f, .2, .68) : i > 1 ? -f : 0; }); // below zero: the text is beside the scene, so only make sure the board stays under it
 const measure = () => scene?.room(room());
+{ const m = ['mogusy29', 'gmail.com'].join('@'), l = $('mail'); l.textContent = m; l.href = 'mailto:' + m; } // put together here, so that address collectors do not find it in the page's code
+
 /* ---------- languages: English is in index.html ---------- */
 const WORDS = {
   az: {
     name: 'Amin Rəhimov', nGames: 'Oyunlar', nWeb: 'Veb', hWeb: 'Veb-saytlar', nCode: 'Kod', nMail: 'Əlaqə', write: 'Mənə yaz', flip: 'Kartı çevir', unflip: 'Geri çevir',
     hero: 'Oyunlar üçün rəsm çəkirəm və kod yazıram. DevOra oyun studiyasının art direktoruyam və Bakıda kompüter mühəndisliyi oxuyuram.',
-    games: 'Komandada yeganə rəssam mənəm: personajlar, kartlar, otaqlar və interfeyslər mənim işimdir.', soccer: 'hazırlanır, demosu var', ghost: '5-ci yer, OU Game Jam', itch: 'Oyunları itch.io-da aç', gamble: '6-cı yer, Game Jam Plus', pm: '10-cu yer, GamePons Jam',
+    games: 'Komandada yeganə rəssam mənəm: personajlar, kartlar, otaqlar və interfeyslər mənim işimdir.', ghost: '5-ci yer, OU Game Jam', itch: 'Oyunları itch.io-da aç', gamble: '6-cı yer, Game Jam Plus', pm: '10-cu yer, GamePons Jam',
     web: 'Veb-developer işləmişəm. Telefonda da rahat açılan saytlar hazırlayıram: kiçik biznes üçün bir səhifədən bu kart kimi 3D saytlara qədər.', site1: 'oyun studiyamızın 3D saytı', site2: 'bərbərxana üçün demo sayt', devora: 'DevOra saytını aç',
     channel: 'Oyun əfsanələri haqqında kanalım: əslində nə olub, nəyi oyunçular uydurub. İlk buraxılış Civilization-dakı nüvə Qandisi haqqındadır. Rus dilində.', watch: 'YouTube-da bax',
     code: 'Bunlar öz layihələrimdir, onları süni intellekt alətləri ilə birlikdə hazırlayıram.', ss: 'Ekrandakı tapşırığa baxıb onu necə həll etməyi izah edən Android tətbiqi. Qapalı testdədir.', rw: 'Veb səhifələri izləyir və nəyin dəyişdiyini Telegram-da qısaca yazır.', rv: 'Kompüter üçün şəxsi səsli köməkçim.', pb: 'Məhsul istədiyin qiymətə düşəndə Telegram-da xəbər verir.', gh: 'GitHub-da kod',
-    mail: 'Sayt, Telegram botu və ya oyun üçün art lazımdırsa, LinkedIn-də yaz.', ytt: 'YouTube və TikTok', ours: 'DevOra oyunları'
+    mail: 'Sayt, Telegram botu və ya oyun üçün art lazımdırsa, mənə yaz.', email: 'E-poçt', ytt: 'YouTube və TikTok', ours: 'DevOra oyunları'
   },
   ru: {
     name: 'Амин Рагимов', nGames: 'Игры', nWeb: 'Веб', hWeb: 'Веб-разработка', nCode: 'Проекты', nMail: 'Контакты', write: 'Написать мне', flip: 'Перевернуть визитку', unflip: 'Перевернуть обратно',
     hero: 'Рисую арт для игр и пишу код. Я арт-директор игровой студии DevOra и учусь на компьютерного инженера в Баку.',
-    games: 'В команде я единственный художник: персонажи, карты, комнаты и интерфейсы на мне.', soccer: 'в разработке, есть демо', ghost: '5-е место, OU Game Jam', itch: 'Открыть игры на itch.io', gamble: '6-е место, Game Jam Plus', pm: '10-е место, GamePons Jam',
+    games: 'В команде я единственный художник: персонажи, карты, комнаты и интерфейсы на мне.', ghost: '5-е место, OU Game Jam', itch: 'Открыть игры на itch.io', gamble: '6-е место, Game Jam Plus', pm: '10-е место, GamePons Jam',
     web: 'Работал веб-разработчиком. Делаю сайты, которые удобно открываются с телефона: от одной страницы для малого бизнеса до 3D, как эта визитка.', site1: '3D-сайт нашей игровой студии', site2: 'демо-сайт барбершопа', devora: 'Открыть сайт DevOra',
     channel: 'Мой канал об игровых легендах: что было на самом деле, а что придумали игроки. Первый выпуск про ядерного Ганди в Civilization.', watch: 'Смотреть на YouTube',
     code: 'Это мои собственные проекты, делаю их вместе с ИИ-инструментами.', ss: 'Приложение для Android: смотрит на задачу на экране и объясняет, как её решить. В закрытом тесте.', rw: 'Следит за веб-страницами и коротко пишет в Telegram, что изменилось.', rv: 'Мой личный голосовой помощник для компьютера.', pb: 'Пишет в Telegram, когда товар подешевел до нужной цены.', gh: 'Код на GitHub',
-    mail: 'Пиши в LinkedIn, если нужен сайт, бот в Telegram или арт для игры.', ytt: 'YouTube и TikTok', ours: 'Игры DevOra'
+    mail: 'Пиши, если нужен сайт, бот в Telegram или арт для игры.', email: 'Почта', ytt: 'YouTube и TikTok', ours: 'Игры DevOra'
   }, en: { unflip: 'Flip it back' }
 }, words = [...document.querySelectorAll('[data-t]')]; let lang = 'en', turned = false;
 for (const n of words) WORDS.en[n.dataset.t] = n.textContent;
@@ -47,7 +49,7 @@ addEventListener('scroll', () => { if (Math.abs(scrollY - was) > 6) { bar.classL
 addEventListener('resize', () => { measure(); scene?.go(place()); }); bar.addEventListener('focusin', () => bar.classList.remove('away'));
 
 /* ---------- things in the scene that open a page: scene.js puts each link over its object ---------- */
-const DOORS = { soccer: ['SOCCER PACKS', 'https://okaniyev.itch.io/soccer-packs'], pm: ['pm', 'https://okaniyev.itch.io/pm'], ghost: ['Ghost Mirror', 'https://okaniyev.itch.io/ghost-mirror'], gamble: ['GambleOrDie', 'https://okaniyev.itch.io/gambleordie'], devora: ['devora-games.github.io', 'https://devora-games.github.io'] };
+const DOORS = { pm: ['pm', 'https://okaniyev.itch.io/pm'], ghost: ['Ghost Mirror', 'https://okaniyev.itch.io/ghost-mirror'], gamble: ['GambleOrDie', 'https://okaniyev.itch.io/gambleordie'], devora: ['devora-games.github.io', 'https://devora-games.github.io'] };
 const links = Object.fromEntries(Object.entries(DOORS).map(([n, [text, href]]) => { // later ones lie on top
   const l = document.createElement('a'); Object.assign(l, { href, target: '_blank', rel: 'noopener', tabIndex: -1 }); $('doors').append(l);
   l.addEventListener('pointermove', e => { const t = $('tag'); t.textContent = text; t.classList.add('on'); t.style.transform = `translate(${Math.min(innerWidth - t.offsetWidth - 12, e.clientX + 16)}px,${Math.min(innerHeight - 46, e.clientY + 18)}px)`; }); l.addEventListener('pointerleave', () => $('tag').classList.remove('on')); return [n, l];
@@ -74,7 +76,6 @@ $('flip').addEventListener('click', () => { if (scene) { scrollTo({ top: 0 }); s
 /* ---------- light version: every picture is a strip of frames taken from the same 3D scene ---------- */
 const SHOTS = { card: [16, 800, 800], games: [10, 800, 720], web: [10, 800, 660], channel: [10, 800, 760], code: [10, 960, 560], plug: [12, 1000, 540] }; // frames, width, height
 const SPOTS = {
-  soccer: ['games', '11.4% 75.2%,23.7% 19.8%,50.9% 20.7%,49.7% 61.2%,43.0% 77.5%'],
   pm: ['games', '54.4% 60.8%,55.7% 20.8%,84.2% 21.7%,82.2% 62.5%'],
   ghost: ['games', '52.4% 68.9%,52.6% 41.8%,72.0% 42.7%,71.0% 70.1%'],
   gamble: ['games', '67.7% 76.9%,68.2% 58.1%,82.1% 57.1%,81.1% 75.7%'],
