@@ -12,7 +12,7 @@ const measure = () => scene?.room(room());
 const WORDS = {
   az: {
     name: 'Amin Rəhimov', nGames: 'Oyunlar', nWeb: 'Veb', hWeb: 'Veb-saytlar', nCode: 'Kod', nMail: 'Əlaqə', write: 'Mənə yaz', flip: 'Kartı çevir', unflip: 'Geri çevir',
-    hero: 'Oyunlar üçün rəsm çəkirəm və kod yazıram. Üç nəfərlik DevOra oyun studiyasının art direktoruyam və Bakıda kompüter mühəndisliyi oxuyuram.',
+    hero: 'Oyunlar üçün rəsm çəkirəm və kod yazıram. DevOra oyun studiyasının art direktoruyam və Bakıda kompüter mühəndisliyi oxuyuram.',
     games: 'Komandada yeganə rəssam mənəm: personajlar, kartlar, otaqlar və interfeyslər mənim işimdir.', soccer: 'hazırlanır, demosu var', ghost: '5-ci yer, OU Game Jam', itch: 'Oyunları itch.io-da aç', gamble: '6-cı yer, Game Jam Plus', pm: '10-cu yer, GamePons Jam',
     web: 'Veb-developer işləmişəm. Telefonda da rahat açılan saytlar hazırlayıram: kiçik biznes üçün bir səhifədən bu kart kimi 3D saytlara qədər.', site1: 'oyun studiyamızın 3D saytı', site2: 'bərbərxana üçün demo sayt', devora: 'DevOra saytını aç',
     channel: 'Oyun əfsanələri haqqında kanalım: əslində nə olub, nəyi oyunçular uydurub. İlk buraxılış Civilization-dakı nüvə Qandisi haqqındadır. Rus dilində.', watch: 'YouTube-da bax',
@@ -21,7 +21,7 @@ const WORDS = {
   },
   ru: {
     name: 'Амин Рагимов', nGames: 'Игры', nWeb: 'Веб', hWeb: 'Веб-разработка', nCode: 'Проекты', nMail: 'Контакты', write: 'Написать мне', flip: 'Перевернуть визитку', unflip: 'Перевернуть обратно',
-    hero: 'Рисую арт для игр и пишу код. Я арт-директор DevOra, игровой студии из трёх человек, и учусь на компьютерного инженера в Баку.',
+    hero: 'Рисую арт для игр и пишу код. Я арт-директор игровой студии DevOra и учусь на компьютерного инженера в Баку.',
     games: 'В команде я единственный художник: персонажи, карты, комнаты и интерфейсы на мне.', soccer: 'в разработке, есть демо', ghost: '5-е место, OU Game Jam', itch: 'Открыть игры на itch.io', gamble: '6-е место, Game Jam Plus', pm: '10-е место, GamePons Jam',
     web: 'Работал веб-разработчиком. Делаю сайты, которые удобно открываются с телефона: от одной страницы для малого бизнеса до 3D, как эта визитка.', site1: '3D-сайт нашей игровой студии', site2: 'демо-сайт барбершопа', devora: 'Открыть сайт DevOra',
     channel: 'Мой канал об игровых легендах: что было на самом деле, а что придумали игроки. Первый выпуск про ядерного Ганди в Civilization.', watch: 'Смотреть на YouTube',
