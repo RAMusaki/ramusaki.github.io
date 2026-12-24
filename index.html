@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amin Rahimov</title>
+<meta name="description" content="Amin Rahimov draws game art and writes code. Games, websites, code projects and contacts.">
+<link rel="canonical" href="https://ramusaki.github.io/"><meta name="author" content="Amin Rahimov"><meta name="robots" content="noai, noimageai"><meta name="theme-color" content="#f5a02a">
+<meta property="og:type" content="website"><meta property="og:title" content="Amin Rahimov"><meta property="og:description" content="Amin Rahimov draws game art and writes code. Games, websites, code projects and contacts."><meta property="og:url" content="https://ramusaki.github.io/">
+<meta property="og:image" content="https://ramusaki.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A red memory stick with Amin's projects on its chips">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Tektur;src:url(fonts/tektur-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Tektur;src:url(fonts/tektur-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+100-130,U+132-2BA,U+1E00-1EFF}
+@font-face{font-family:Tektur;src:url(fonts/tektur-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+2116}
+@font-face{font-family:Geologica;src:url(fonts/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Geologica;src:url(fonts/geologica-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-2BA,U+1E00-1EFF}
+@font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+2116}
+:root{color-scheme:light;--amber:#f5a02a;--ink:#2b0d0b;--red:#a81d18;--cream:#fff1dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--amber)}
+body{margin:0;background:var(--amber);color:var(--ink);font:400 18px/1.5 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Tektur,Geologica,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(48px,12.4vw,min(230px,25svh));line-height:.86}
+h2{font-weight:800;font-size:clamp(42px,5.4vw,88px);line-height:.94}
+h3{font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}a{color:inherit}::selection{background:var(--red);color:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:6px;background:var(--red);color:var(--cream);font:600 17px/1.2 Geologica,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,translate .15s}
+.btn:hover{background:var(--ink)}.btn:active{translate:0 2px}.btn.two{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.two:hover{background:var(--ink);color:var(--cream)}
+.line{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}.line:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .5s}
+#doors a{position:fixed;inset:0;z-index:2;display:none}
+#tag{position:fixed;z-index:4;left:0;top:0;padding:8px 14px;border-radius:6px;background:var(--ink);color:var(--cream);font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}#tag.on{opacity:1}
+.deep #scene{display:block}.deep.ready #scene{opacity:1}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:2px;padding:14px clamp(20px,4.6vw,76px);font-weight:600;font-size:16px;pointer-events:none}
+.deep header{position:fixed;transition:translate .3s ease-out}.deep header.away{translate:0 -100%}
+header>*{pointer-events:auto}header nav{display:flex;margin:0 auto 0 -12px}
+header a,header button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+header a:hover,header button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+header button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+#mode{display:none;margin-right:10px;box-shadow:inset 0 0 0 2px var(--ink)}.can #mode{display:inline-flex}
+@media(max-width:560px){header nav a:nth-child(2),header nav a:nth-child(3){display:none}header nav a{padding:0 9px}header button{padding:0 8px}}
+main{position:relative;z-index:1}section{position:relative}
+.txt{display:grid;gap:18px;justify-items:start}.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* 3D version: the text stands on the amber, the canvas is behind it */
+.deep main,.deep section{pointer-events:none}.deep section :is(a,button){pointer-events:auto}
+.deep section{min-height:100svh;padding:clamp(74px,11vh,120px) clamp(20px,4.6vw,76px) 30px;margin-top:70svh}
+.deep .hero{margin-top:0;padding-top:clamp(66px,9vh,100px)}.deep .shot{display:none}
+.deep .side{width:min(38vw,540px)}.deep .right .side{margin-left:auto}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:20px 40px;width:100%}.hero p{max-width:35em}
+@media(max-width:819px){body{font-size:17px}.deep .side{width:min(100%,560px)}.deep .right .side{margin-left:0}}
+/* light version: ready-made pictures, no 3D engine */
+.lite section{padding:0 20px 64px;overflow:clip;display:grid;gap:14px}
+.lite .hero{padding-top:78px}.lite .txt{width:min(100%,600px);margin-inline:auto}
+.shot{position:relative;margin-inline:-20px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lite .hero .shot{order:1}
+@media(min-width:620px) and (max-width:819px){.shot{width:min(100%,640px);margin-inline:auto}.lite section:not(.hero):not(.end) .shot{-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
+@media(min-width:820px){.lite section{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px;padding:40px clamp(28px,5vw,88px)}.shot{margin-inline:0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}.lite .shot{order:2}.lite .right .shot{order:0}.lite .hero,.lite .wide{grid-template-columns:minmax(0,1fr)}.lite .hero .txt,.lite .wide .txt{width:min(100%,860px)}.lite .wide .shot{order:0;width:100%;max-width:960px;justify-self:center}.lite .hero .shot{width:100%;max-width:680px;justify-self:center;-webkit-mask:none;mask:none}.lite .end .shot{order:2;-webkit-mask:none;mask:none}}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="doors" aria-hidden="true"></div><div id="tag" aria-hidden="true"></div>
+<header>
+  <nav><a href="#games" data-t="nGames">Games</a><a href="#web" data-t="nWeb">Web</a><a href="#code" data-t="nCode">Code</a><a href="#contacts" data-t="nMail">Contacts</a></nav>
+  <button id="mode" aria-pressed="true">3D</button>
+  <button id="lang-en" aria-pressed="true" lang="en" aria-label="English">EN</button><button id="lang-az" aria-pressed="false" lang="az" aria-label="Azərbaycanca">AZ</button><button id="lang-ru" aria-pressed="false" lang="ru" aria-label="Русский">RU</button>
+</header>
+<main>
+<section class="hero">
+  <div class="txt">
+    <h1 data-t="name">Amin Rahimov</h1>
+    <div class="row">
+      <p data-t="hero">I draw game art and write code. I am the art director of DevOra, a game studio of three people, and I study computer engineering in Baku.</p>
+      <div class="btns"><a class="btn" href="#contacts" data-t="write">Write to me</a><button class="btn two" id="flip" data-t="flip">Flip the card</button></div>
+    </div>
+  </div>
+  <div class="shot" data-shot="card"></div>
+</section>
+
+<style>
+.list{list-style:none;margin:0;padding:0;width:100%}
+.list li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 18px;padding:9px 0;border-top:2px solid var(--ink)}
+.list a,.list b{font:700 21px/1.3 Tektur,Geologica,sans-serif;text-underline-offset:5px;text-decoration-thickness:2px}.list a:hover{color:var(--red)}
+.list a::after{content:"";position:absolute;inset:0}.list li:hover a{color:var(--red)}
+.list span{font-size:16px}
+</style>
+<section id="games">
+  <div class="shot" data-shot="games"></div>
+  <div class="txt side"><h2 data-t="nGames">Games</h2>
+  <p data-t="games">In our team I am the only artist: characters, cards, rooms and interfaces are my part.</p>
+  <ul class="list">
+    <li><a href="https://okaniyev.itch.io/soccer-packs" target="_blank" rel="noopener">SOCCER PACKS</a><span data-t="soccer">in the works, there is a demo</span></li>
+    <li><a href="https://okaniyev.itch.io/ghost-mirror" target="_blank" rel="noopener">Ghost Mirror</a><span data-t="ghost">5th place, OU Game Jam</span></li>
+    <li><a href="https://okaniyev.itch.io/gambleordie" target="_blank" rel="noopener">GambleOrDie</a><span data-t="gamble">6th place, Game Jam Plus</span></li>
+    <li><a href="https://okaniyev.itch.io/pm" target="_blank" rel="noopener">pm</a><span data-t="pm">10th place, GamePons Jam</span></li>
+  </ul>
+  <a class="btn" href="https://okaniyev.itch.io/" target="_blank" rel="noopener" data-t="itch">Open the games on itch.io</a></div>
+</section>
+
+<section id="web">
+  <div class="shot" data-shot="web"></div>
+  <div class="txt side"><h2 data-t="hWeb">Web development</h2>
+  <p data-t="web">I have worked as a web developer. I build websites that open well on a phone, from one page for a small business to 3D like this card.</p>
+  <ul class="list">
+    <li><a href="https://devora-games.github.io" target="_blank" rel="noopener">DevOra</a><span data-t="site1">3D website of our game studio</span></li>
+    <li><b>Northside Barbers</b><span data-t="site2">demo site for a barbershop</span></li>
+  </ul>
+  <a class="btn" href="https://devora-games.github.io" target="_blank" rel="noopener" data-t="devora">Open the DevOra site</a></div>
+</section>
+
+<section id="channel" class="right">
+  <div class="shot" data-shot="channel"></div>
+  <div class="txt side"><h2>Musaki</h2>
+  <p data-t="channel">My channel about game legends: what really happened, and what players made up. The first episode is about nuclear Gandhi in Civilization. In Russian.</p>
+  <div class="btns"><a class="btn" href="https://www.youtube.com/@musaki994" target="_blank" rel="noopener" data-t="watch">Watch on YouTube</a><a class="btn two" href="https://www.tiktok.com/@musaki994" target="_blank" rel="noopener">TikTok</a></div></div>
+</section>
+
+<style>
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:16px clamp(18px,3vw,44px);width:100%}
+.four>div{display:grid;gap:6px;align-content:start;justify-items:start}.four p{font-size:16px;line-height:1.45}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;width:100%}.head p{max-width:32em;text-wrap:balance}
+.lite .four{gap:26px 36px}
+.end .txt{gap:20px}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 36px;width:100%}
+.links li{border-top:2px solid var(--ink);padding:8px 0 10px;display:grid}
+.links span{font-size:15px}.links a{font:700 clamp(24px,2.3vw,36px)/1.25 Tektur,Geologica,sans-serif;text-underline-offset:5px;text-decoration-thickness:2px;overflow-wrap:anywhere;padding:3px 0}.links a:hover{color:var(--red)}
+
+.deep .end{display:flex;flex-direction:column}
+</style>
+<section id="code" class="wide">
+  <div class="shot" data-shot="code"></div>
+  <div class="txt"><div class="head"><h2 data-t="nCode">Code</h2><p data-t="code">These are my own projects, and I build them together with AI tools.</p></div>
+  <div class="four">
+    <div><h3>ScreenSolver</h3><p data-t="ss">An Android app that looks at a task on the screen and explains how to solve it. In closed testing.</p></div>
+    <div><h3>RAM Watch</h3><p data-t="rw">Watches web pages and tells you in Telegram, in a few words, what has changed.</p><a class="line" href="https://github.com/RAMusaki/ram-watch" target="_blank" rel="noopener" data-t="gh">Code on GitHub</a></div>
+    <div><h3>RAM Voice</h3><p data-t="rv">My personal voice assistant for the computer.</p><a class="line" href="https://github.com/RAMusaki/ram-voice" target="_blank" rel="noopener" data-t="gh">Code on GitHub</a></div>
+    <div><h3>Price Bot</h3><p data-t="pb">Messages you in Telegram when a product gets as cheap as you want.</p><a class="line" href="https://github.com/RAMusaki/price-bot" target="_blank" rel="noopener" data-t="gh">Code on GitHub</a></div>
+  </div></div>
+</section>
+
+<section id="contacts" class="end wide">
+  <div class="txt"><div class="head"><h2 data-t="nMail">Contacts</h2><p data-t="mail">Write to me on LinkedIn if you need a website, a Telegram bot or game art.</p></div>
+  <ul class="links">
+      <li><span>GitHub</span><a href="https://github.com/RAMusaki" target="_blank" rel="noopener">RAMusaki</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/amin-r%C9%99himov-09b4623b2/" target="_blank" rel="noopener">Amin Rəhimov</a></li>
+      <li><span data-t="ytt">YouTube and TikTok</span><a href="https://www.youtube.com/@musaki994" target="_blank" rel="noopener">@musaki994</a></li>
+      <li><span>itch.io</span><a href="https://okaniyev.itch.io/" target="_blank" rel="noopener" data-t="ours">DevOra’s games</a></li>
+  </ul><small>© 2026 Amin Rahimov</small></div>
+  <div class="shot" data-shot="plug"></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
